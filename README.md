@@ -83,66 +83,6 @@ python manage.py runserver
 http://127.0.0.1:8000/
 ```
 
-## Usage
-
-### Adjusting Parameters
-
-**Days of Data Slider (1-30 days)**
-- Controls how far back to search for earthquakes
-- Example: Set to 7 to see earthquakes from the past week
-
-**Minimum Magnitude Slider (0-7)**
-- Filters out earthquakes below the specified magnitude
-- Example: Set to 4.0 to only see significant earthquakes
-
-**Anomaly Sensitivity Slider (0.5-3.0)**
-- Controls strictness of anomaly detection
-- Lower values = more sensitive (more anomalies detected)
-- Higher values = stricter (only extreme outliers flagged)
-
-### Location Search
-- Type any location name in the search bar
-- Examples: "Japan", "California", "Alaska", "Indonesia"
-- Results update in real-time across all visualizations
-
-### Interactive Map
-- Click any marker to see detailed earthquake information
-- Green markers = normal earthquakes
-- Red markers = detected anomalies
-- Map automatically zooms to fit all visible earthquakes
-
-## How Anomaly Detection Works
-
-The system uses the **IQR (Interquartile Range)** statistical method:
-
-1. Calculate Q1 (25th percentile) and Q3 (75th percentile) of earthquake magnitudes
-2. Compute IQR = Q3 - Q1
-3. Set threshold = Q3 + k × IQR (where k is the sensitivity factor)
-4. Flag earthquakes with magnitude > threshold as anomalies
-
-This method is robust to outliers and adapts to the current data distribution.
-
-## API Endpoints
-
-### GET `/api/earthquakes/`
-
-Fetch and analyze earthquake data.
-
-**Query Parameters:**
-- `days` (integer, default: 7): Number of days to look back (1-365)
-- `min_magnitude` (float, default: 2.5): Minimum magnitude filter (0-10)
-- `k` (float, default: 1.5): Anomaly sensitivity factor (0.1-10)
-
-**Response:**
-```json
-{
-  "earthquakes": [...],
-  "anomalies": [...],
-  "threshold": 5.2,
-  "total_count": 321,
-  "anomaly_count": 12
-}
-```
 
 ## Project Structure
 
@@ -165,7 +105,7 @@ mini_disaster_alert/
 └── README.md
 ```
 
-## Screenshots
+## Testing record 
 
 ### Main Dashboard
 The dashboard displays real-time earthquake data with interactive controls, statistics, and visualizations.
@@ -176,6 +116,9 @@ Geographic visualization of earthquakes with color-coded markers for normal even
 ### Data Tables
 Comprehensive tables showing all earthquake details including time, location, magnitude, depth, and anomaly status.
 
+### Demonstration 
+[Click to open in youtube ](https://youtube.com/shorts/vQ1T6nSw0_Q?feature=share)
+
 ## Data Source
 
 This project uses the [USGS Earthquake API](https://earthquake.usgs.gov/fdsnws/event/1/), which provides:
@@ -184,41 +127,6 @@ This project uses the [USGS Earthquake API](https://earthquake.usgs.gov/fdsnws/e
 - Magnitude, location, depth, and timing information
 - GeoJSON format for easy integration
 
-## Contributing
 
-Contributions are welcome! Please feel free to submit a Pull Request.
 
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
 
-## Future Enhancements
-
-- [ ] Email/SMS notifications for detected anomalies
-- [ ] Historical data comparison
-- [ ] Machine learning-based anomaly detection
-- [ ] Export data to CSV/JSON
-- [ ] User accounts and saved preferences
-- [ ] Additional visualization types (heatmaps, 3D globe)
-- [ ] Mobile app version
-
-## License
-
-This project is licensed under the MIT License - see the LICENSE file for details.
-
-## Acknowledgments
-
-- USGS for providing the comprehensive Earthquake API
-- Chart.js for beautiful time-series visualizations
-- Leaflet.js for interactive mapping capabilities
-- OpenStreetMap contributors for map tiles
-
-## Contact
-
-For questions or feedback, please open an issue on GitHub.
-
----
-
-**Built with Django and passion for data visualization**
